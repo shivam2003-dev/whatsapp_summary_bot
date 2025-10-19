@@ -1,0 +1,11 @@
+# Virtual Group Support (Workaround for Twilio Sandbox Limitations)
+
+# Add multiple user numbers here (comma-separated)
+# These users will share a common message history, simulating a group
+VIRTUAL_GROUP_MEMBERS=whatsapp:+919650670652,whatsapp:+1234567890,whatsapp:+0987654321
+
+# Enable virtual group mode (set to true to enable)
+VIRTUAL_GROUP_ENABLED=false
+
+# Virtual group name (for identification)
+VIRTUAL_GROUP_NAME=MyTeam
