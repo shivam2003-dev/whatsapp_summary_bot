@@ -178,7 +178,19 @@ LOCAL_LLM_MODEL=llama2
 LOCAL_LLM_API_KEY=not-needed
 ```
 
-## 🗂️ Project Structure
+## � Documentation
+
+Comprehensive documentation is available in the `docs/` folder:
+
+- **[Quick Start Guide](docs/QUICKSTART.md)** - Get started in 5 minutes
+- **[Architecture Overview](docs/ARCHITECTURE.md)** - System design and components
+- **[Usage Guide](docs/HOW_TO_USE.txt)** - Detailed usage instructions
+- **[Testing Guide](docs/TESTING.md)** - How to test the bot
+- **[Group Chat Guide](docs/GROUP_CHAT_GUIDE.md)** - Adding bot to WhatsApp groups
+- **[Contributing](docs/CONTRIBUTING.md)** - Contribution guidelines
+- **[Project Files](docs/FILES.md)** - Detailed file descriptions
+
+## �🗂️ Project Structure
 
 ```
 whatsapp_bot/
@@ -193,7 +205,8 @@ whatsapp_bot/
 ├── Dockerfile            # Docker image configuration
 ├── docker-compose.yml    # Docker Compose setup
 ├── .env.example          # Environment template
-└── README.md             # This file
+├── .github/workflows/    # GitHub Actions CI/CD
+└── docs/                 # Comprehensive documentation
 ```
 
 ## 🐳 Docker Deployment

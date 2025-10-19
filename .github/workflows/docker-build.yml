@@ -1,0 +1,37 @@
+name: Docker Build and Test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+      
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v2
+      
+    - name: Build Docker image
+      run: docker build -t whatsapp-summarizer-bot:test .
+      
+    - name: Test Docker image
+      run: |
+        docker run -d --name test-bot \
+          -e TWILIO_ACCOUNT_SID=test \
+          -e TWILIO_AUTH_TOKEN=test \
+          -e TWILIO_WHATSAPP_NUMBER=test \
+          -e OPENAI_API_KEY=test \
+          -e LLM_PROVIDER=openai \
+          -e TARGET_NUMBERS=+1234567890 \
+          -p 5001:5001 \
+          whatsapp-summarizer-bot:test
+        sleep 5
+        docker logs test-bot
+        docker stop test-bot
+        docker rm test-bot
